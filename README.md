@@ -37,10 +37,11 @@ implied = round( tvl_usd x 0.30
   hand-picked. The dashboard states the formula and its sandbox lets the reader
   change the base multiple and growth weight and watch the board re-sort.
 
-The board ranks **226 rows**: all 40 watchlist protocols (TVL ≥ $50M, no token on
-record) plus all 186 rankable pre-token protocols below the floor. Live-token
-protocols are set aside in their own view with their market caps, never mixed
-into the ranking.
+The board ranks **243 rows**: all 40 watchlist protocols (TVL ≥ $50M, no token on
+record) plus all 203 pre-token protocols below the floor that the watchlist rule
+keeps (not a wrapped, staked or bridged product of a protocol whose token already
+trades). Live-token protocols are set aside in their own view with their market
+caps, never mixed into the ranking.
 
 ## Honesty notes
 
