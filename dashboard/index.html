@@ -7,8 +7,101 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="top">
+  <div class="brand"><span class="dot" aria-hidden="true"></span>TOKEN RADAR</div>
+  <div class="top-meta">Snapshot <span id="snap-date">—</span> · DefiLlama protocol index · <span id="model-name">—</span> model</div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1><span id="watch-count">—</span> watchlist protocols, ranked by implied value</h1>
+    <p class="lede">The watchlist is the floor: every protocol with at least $50M of TVL and no token on record. The early radar adds the pre-token protocols below that floor — every rankable one the snapshot holds. Implied value is a model, not a promise, and no token is claimed for any protocol.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="stat-watchlist">—</span><span class="stat-label">Watchlist covered</span></div>
+      <div class="stat"><span class="stat-num" id="stat-rows">—</span><span class="stat-label">Pre-token rows scored</span></div>
+      <div class="stat"><span class="stat-num" id="stat-live">—</span><span class="stat-label">Live-token protocols set aside</span></div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Filters">
+    <label class="field">Search
+      <input id="q" type="search" placeholder="Search name, category or chain" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <label class="field">Chain
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label class="field">Min TVL
+      <select id="min-tvl">
+        <option value="0">Any TVL</option>
+        <option value="50000000">$50M+</option>
+        <option value="100000000">$100M+</option>
+        <option value="500000000">$500M+</option>
+        <option value="1000000000">$1B+</option>
+      </select>
+    </label>
+    <label class="check"><input id="watch-only" type="checkbox"> Watchlist only</label>
+    <div class="tabs" role="tablist" aria-label="Token status">
+      <button class="tab active" data-tab="pre" role="tab" aria-selected="true">Pre-token</button>
+      <button class="tab" data-tab="live" role="tab" aria-selected="false">Live token</button>
+    </div>
+  </section>
+
+  <p class="shown"><span id="shown-count">—</span></p>
+
+  <section class="board-wrap">
+    <table class="board">
+      <thead>
+        <tr>
+          <th data-sort="rank">Rank</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="tvl_usd">TVL</th>
+          <th data-sort="change_7d">7d</th>
+          <th data-sort="age_days">Age</th>
+          <th data-sort="implied_value_usd">Implied value</th>
+          <th>Token</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p class="hint">Pre-token protocols, strongest implied value first. Select a row for its model and farm plan. Live-token rows carry market caps and are never ranked.</p>
+  </section>
+
+  <section class="sandbox" aria-label="Model sandbox">
+    <h2>Try the model yourself</h2>
+    <p>Move a weight and the board re-sorts live. The formula is: implied value = TVL × base multiple × (1 + clamped 7-day change × growth weight) × maturity, where maturity rises from 0.5 for a brand-new listing to 1.0 at three years.</p>
+    <div class="sliders">
+      <label>Base multiple <span id="w-base-val">0.30</span>
+        <input id="w-base" type="range" min="0.05" max="0.60" step="0.01" value="0.30">
+      </label>
+      <label>Growth weight <span id="w-growth-val">0.60</span>
+        <input id="w-growth" type="range" min="0" max="1" step="0.05" value="0.60">
+      </label>
+      <button id="w-reset" type="button">Reset weights</button>
+    </div>
+    <p class="sandbox-note" id="sandbox-note">Showing the published radar-2 weights.</p>
+  </section>
+
+  <footer class="foot">
+    <p>“No token” means the snapshot records none — never proof that a protocol has none. Implied value is this radar's own estimate from TVL, 7-day growth and age with no token; it is not a price and not a prediction that a token will launch.</p>
+  </footer>
+</main>
+
+<aside id="drawer" class="drawer" hidden aria-label="Protocol detail">
+  <button id="drawer-close" type="button">Close</button>
+  <p class="drawer-kicker" id="drawer-kicker"></p>
+  <h2 id="drawer-title"></h2>
+  <p class="drawer-sub" id="drawer-sub"></p>
+  <h3>Implied value</h3>
+  <dl class="model" id="drawer-model"></dl>
+  <p class="drawer-note" id="drawer-note"></p>
+  <h3>Farm plan</h3>
+  <ol class="farm" id="drawer-farm"></ol>
+  <p class="drawer-note">Generic guidance, not a promise of any reward. Costs and times are estimates for planning, not quotes.</p>
+</aside>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
