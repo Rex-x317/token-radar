@@ -1,7 +1,8 @@
 # Token Radar — pre-token protocols ranked by implied value
 
-[![make.fun](https://img.shields.io/badge/make.fun-token--radar--01-0f7a5a)](https://make.fun/bounty/token-radar-01)
-[![repo](https://img.shields.io/badge/github-Rex--x317%2Ftoken--radar-181717?logo=github)](https://github.com/Rex-x317/token-radar)
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/rex-x317/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/rex-x317/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar for the make.fun `token-radar-01` bounty. It reads the sealed
 DefiLlama snapshot, ranks every rankable pre-token protocol by an implied launch value,
